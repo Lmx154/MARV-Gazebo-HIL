@@ -21,16 +21,16 @@ Pass criteria:
 * no missing plugin errors
 * `/world/marv_field/...` services exist
 
-## Phase 2: Vehicle Spawn
+## Phase 2: Vehicle Startup
 
 Goal:
 
-Verify that the MARV F450 model can spawn.
+Verify that the MARV F450 model is present when the world starts.
 
 Command:
 
 ```bash
-./scripts/spawn_f450.sh
+./scripts/launch_world.sh
 ```
 
 Pass criteria:
@@ -39,6 +39,7 @@ Pass criteria:
 * no missing mesh errors
 * no model path errors
 * vehicle does not explode or fall through ground
+* NavSat publishes latitude, longitude, altitude, and velocity fields
 
 ## Phase 3: Topic Availability
 
@@ -92,6 +93,7 @@ Pass criteria:
 
 * IMU rate documented
 * GPS rate documented
+* GPS latitude / longitude verified nonzero when using a nonzero world origin
 * barometer rate documented
 * magnetometer rate documented
 * pose/ground truth rate documented

@@ -5,6 +5,12 @@ source "$(dirname "$0")/setup_env.sh"
 
 WORLD="${1:-marv_field}"
 
+if [[ "$WORLD" == "marv_field" && "${2:-}" != "--force" ]]; then
+  echo "worlds/marv_field.sdf already includes marv_f450 at startup."
+  echo "Use this script only for alternate worlds, or pass --force to call the create service anyway."
+  exit 0
+fi
+
 gz service -s "/world/${WORLD}/create" \
   --reqtype gz.msgs.EntityFactory \
   --reptype gz.msgs.Boolean \

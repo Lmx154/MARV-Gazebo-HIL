@@ -1,0 +1,14 @@
+# Gazebo/runtime files
+*.log
+*.tmp
+*.cache
+
+# Build artifacts if tools are added later
+build/
+install/
+log/
+
+# Editor/system junk
+.vscode/
+.idea/
+.DS_Store

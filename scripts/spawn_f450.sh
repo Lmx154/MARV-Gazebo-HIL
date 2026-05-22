@@ -11,7 +11,7 @@ if [[ "$WORLD" == "marv_field" && "${2:-}" != "--force" ]]; then
   exit 0
 fi
 
-gz service -s "/world/${WORLD}/create" \
+gazebo.gz service -s "/world/${WORLD}/create" \
   --reqtype gz.msgs.EntityFactory \
   --reptype gz.msgs.Boolean \
   --timeout 10000 \

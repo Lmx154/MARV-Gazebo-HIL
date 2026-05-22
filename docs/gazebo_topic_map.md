@@ -179,6 +179,12 @@ Nominal update rate:
 100 Hz
 ```
 
+Frame:
+
+```text
+FRD relative to body FLU, represented in SDF by roll = pi.
+```
+
 ## Actuator / Motor Command
 
 Topic:
@@ -202,10 +208,10 @@ Bridge publishes to Gazebo.
 Motor order:
 
 ```text
-motor 0 -> rotor_0_joint / rotor_0 / ccw
-motor 1 -> rotor_1_joint / rotor_1 / ccw
-motor 2 -> rotor_2_joint / rotor_2 / cw
-motor 3 -> rotor_3_joint / rotor_3 / cw
+motor 0 -> ESC output 1 -> rotor_0_joint / rotor_0 / rear_right  / CW
+motor 1 -> ESC output 2 -> rotor_1_joint / rotor_1 / front_right / CCW
+motor 2 -> ESC output 3 -> rotor_2_joint / rotor_2 / rear_left   / CCW
+motor 3 -> ESC output 4 -> rotor_3_joint / rotor_3 / front_left  / CW
 ```
 
 Gazebo motor command field:

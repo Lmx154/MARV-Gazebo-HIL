@@ -1,0 +1,101 @@
+[airframe]
+name = "f450_xing2_2809_1045_4s_v0"
+frame = "FLU"
+
+mass_kg = 1.338
+gravity_m_s2 = 9.80665
+
+motor_to_motor_diagonal_m = 0.455
+center_to_motor_m = 0.2275
+motor_xy_m = 0.160867
+
+prop_diameter_m = 0.254
+prop_radius_m = 0.127
+prop_pitch_m = 0.1143
+
+center_of_mass_m = [0.0, 0.0, -0.013]
+
+[inertia]
+ixx_kg_m2 = 0.010
+iyy_kg_m2 = 0.011
+izz_kg_m2 = 0.019
+ixy_kg_m2 = 0.0
+ixz_kg_m2 = 0.0
+iyz_kg_m2 = 0.0
+
+[battery]
+cells = 4
+capacity_ah = 5.0
+nominal_voltage_v = 14.8
+full_voltage_v = 16.8
+nominal_energy_wh = 74.0
+mass_kg = 0.504
+dimensions_m = [0.150, 0.030, 0.050]
+center_offset_m = [0.0, 0.0, -0.035]
+
+[motor_model]
+max_thrust_per_motor_n = 10.0
+hover_thrust_per_motor_n = 3.280
+hover_total_thrust_n = 13.121
+yaw_moment_per_thrust_m = 0.016
+motor_time_constant_up_s = 0.030
+motor_time_constant_down_s = 0.050
+max_rot_velocity_rad_s = 1100.0
+motor_constant_n_per_rad_s2 = 8.26e-6
+hover_omega_rad_s = 630.0
+hover_rpm = 6016.0
+
+[[motors]]
+esc_output = 1
+command_index = 0
+name = "rear_right"
+position_m = [-0.160867, -0.160867, 0.0]
+spin = "CW"
+
+[[motors]]
+esc_output = 2
+command_index = 1
+name = "front_right"
+position_m = [0.160867, -0.160867, 0.0]
+spin = "CCW"
+
+[[motors]]
+esc_output = 3
+command_index = 2
+name = "rear_left"
+position_m = [-0.160867, 0.160867, 0.0]
+spin = "CCW"
+
+[[motors]]
+esc_output = 4
+command_index = 3
+name = "front_left"
+position_m = [0.160867, 0.160867, 0.0]
+spin = "CW"
+
+[allocation]
+frame = "FLU"
+gamma_m = 0.016
+matrix_rows = ["Fz", "Mx", "My", "Mz"]
+motor_columns = ["T1", "T2", "T3", "T4"]
+matrix = [
+  [1.0, 1.0, 1.0, 1.0],
+  [-0.160867, -0.160867, 0.160867, 0.160867],
+  [0.160867, -0.160867, 0.160867, -0.160867],
+  [0.016, -0.016, -0.016, 0.016],
+]
+
+[imu]
+frame = "FLU"
+x_axis = "forward"
+y_axis = "left"
+z_axis = "up"
+rotation_from_body_rpy_rad = [0.0, 0.0, 0.0]
+
+[compass]
+frame = "FRD"
+x_axis = "forward"
+y_axis = "right"
+z_axis = "down"
+rotation_from_body = "roll_180_deg"
+rotation_from_body_rpy_rad = [3.14159265, 0.0, 0.0]
